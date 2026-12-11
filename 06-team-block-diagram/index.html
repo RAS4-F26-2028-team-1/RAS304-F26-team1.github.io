@@ -22,7 +22,7 @@
       
       
       <link rel="icon" href="../static/logo304.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
             
 
     
@@ -328,7 +328,45 @@
   
     
   
-  Software Proposal
+  Software Design
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../reflection/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Reflection
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../appendix/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Appendix
 
       </a>
     </li>
@@ -598,6 +636,78 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#message-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Message Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lidar-master-uart-9600-baud-8n1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiDAR → Master (UART, 9600 baud, 8N1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#master-lidar-uart-same-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master → LiDAR (UART, same link)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#master-motor-driver-drive-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master → Motor Driver (drive signal)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-we-chose-these-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why we chose these formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#top-5-changes-to-the-software-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top 5 Changes to the Software Design
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#why-we-structured-it-this-way" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -641,7 +751,61 @@
   <span class="md-ellipsis">
     
   
-    Software Proposal
+    Software Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../appendix/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Appendix
   
 
     
@@ -685,6 +849,78 @@
     <span class="md-ellipsis">
       
         How the System Is Connected
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#message-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Message Structure
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Message Structure">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lidar-master-uart-9600-baud-8n1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LiDAR → Master (UART, 9600 baud, 8N1)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#master-lidar-uart-same-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master → LiDAR (UART, same link)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#master-motor-driver-drive-signal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Master → Motor Driver (drive signal)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-we-chose-these-formats" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why we chose these formats
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#top-5-changes-to-the-software-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Top 5 Changes to the Software Design
       
     </span>
   </a>
@@ -783,7 +1019,7 @@
 <td>Motor Driver</td>
 <td>Mimi N.</td>
 <td>PIC18F57Q43 Curiosity Nano, left and right motor drivers, two DC motors</td>
-<td>UART over Connector 3</td>
+<td>Drive signal (Master RD3 → Motor Driver RC7) over Connector 3</td>
 </tr>
 <tr>
 <td>Cliff</td>
@@ -793,11 +1029,82 @@
 </tr>
 </tbody>
 </table>
-<p>Every board talks to the Master over its own <strong>UART</strong> link (TX/RX) through an <strong>8-contact ribbon cable</strong>. Subsystem boards never talk to each other directly. All communication goes through the Master.</p>
+<p>Every board connects to the Master through its own <strong>8-contact ribbon cable</strong>. The boards were planned to use a <strong>UART</strong> link (TX/RX) each. In the final design, the Motor Driver instead receives a simple drive signal from the Master (see <a href="#message-structure">Message Structure</a> below). Subsystem boards never talk to each other directly. All communication goes through the Master.</p>
+<h2 id="message-structure">Message Structure</h2>
+<p>We chose the format of each link based on what the two boards need to tell each other, and on what is safe if the link fails.</p>
+<h3 id="lidar-master-uart-9600-baud-8n1">LiDAR → Master (UART, 9600 baud, 8N1)</h3>
+<p>The LiDAR board sends one line of text every 100 ms, and immediately when the obstacle flag changes:</p>
+<div class="highlight"><pre><span></span><code>F,DDDD,RRRR
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>F</code></td>
+<td><code>1</code> = obstacle in front of the robot, <code>0</code> = clear</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td><code>DDDD</code></td>
+<td>Closest point in the detection cone, in mm (4 digits, <code>9999</code> = nothing there)</td>
+<td><code>0466</code></td>
+</tr>
+<tr>
+<td><code>RRRR</code></td>
+<td>Detection range currently in use, in mm</td>
+<td><code>0500</code></td>
+</tr>
+</tbody>
+</table>
+<p>Example: <code>1,0466,0500</code> means "obstacle, the closest object is 466 mm away, the detection range is 500 mm."</p>
+<h3 id="master-lidar-uart-same-link">Master → LiDAR (UART, same link)</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>T</code></td>
+<td>Run the LED test on the LiDAR board (red, green, then both)</td>
+</tr>
+<tr>
+<td><code>+</code> / <code>-</code></td>
+<td>Switch to the next longer / shorter detection range (300, 500, 800 or 1200 mm)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="master-motor-driver-drive-signal">Master → Motor Driver (drive signal)</h3>
+<p>While the robot should drive, the Master toggles RD3 every 5 ms (a 100 Hz square wave). The Motor Driver runs both motors forward only while the toggling keeps arriving. A line that stays high or low for 150 ms means STOP.</p>
+<h3 id="why-we-chose-these-formats">Why we chose these formats</h3>
+<ul>
+<li><strong>Readable text for the LiDAR link.</strong> Short ASCII lines can be read directly in a serial terminal and on the Master's LCD, which made integration and debugging much faster than a binary format. Fixed-width fields (always 4 digits) keep the Master's parser simple, and a newline ends every message so the Master can't lose its place.</li>
+<li><strong>The flag comes first.</strong> The obstacle flag is the most important value, so it is the first character. The distance and range were added later and the Master accepts <code>F</code>, <code>F,DDDD</code> or <code>F,DDDD,RRRR</code>, so older and newer firmware still work together.</li>
+<li><strong>Repeated messages instead of one-time events.</strong> Because the LiDAR board repeats its message every 100 ms, the Master can treat 1 second of silence as "LiDAR board lost" (PR-14) and stop the robot.</li>
+<li><strong>"No signal" means stop.</strong> The Motor Driver only drives while the signal is actively toggling. A broken wire, an unplugged cable, a crashed or reset Master, or a Master that wants to stop all look the same to the Motor Driver: a still line, so the motors stop. A plain high/low level could not tell "drive" apart from "wire stuck high".</li>
+<li><strong>Works across different logic voltages.</strong> The Master's outputs on these links are open-drain and the receiving boards use pull-ups and TTL input levels, so boards running at 3.3 V and 5 V can connect directly.</li>
+</ul>
+<h2 id="top-5-changes-to-the-software-design">Top 5 Changes to the Software Design</h2>
+<p>These are the biggest changes since our <a href="../07-Software%20Proposal/">software proposal</a>. Figure 1 on that page shows the original activity diagrams, and the "Final Design" section there describes how each board works now.</p>
+<ol>
+<li><strong>The LiDAR output became a full message instead of a true/false value.</strong> In the proposal, the LiDAR board's Think step produced a single true/false obstacle value for the Master. During integration we found that a bare flag didn't tell the operator anything useful when the robot stopped, or show whether the LiDAR was set up correctly. We changed the output to <code>F,DDDD,RRRR</code>, which adds the distance to the closest object and the detection range in use. The Master now shows both on its LCD, while the flag still comes first so the stop decision is unchanged.</li>
+<li><strong>The LiDAR link became two-way.</strong> The proposal only had data flowing from the LiDAR board to the Master. That meant changing the detection range or checking the LiDAR board's LEDs required a laptop plugged into the LiDAR board. We added three one-character commands from the Master (<code>T</code>, <code>+</code> and <code>-</code>). Now the operator can change the range and run an LED test of both boards from the Master's buttons, without a laptop.</li>
+<li><strong>The Motor Driver now follows a drive signal instead of position commands.</strong> The proposal's Motor Driver diagram read a target position and compared it with encoder feedback. For the integrated build, we replaced this with a simpler 100 Hz drive signal on RD3: the motors run only while the signal keeps toggling. This got the robot driving with a built-in fail-safe, and real position commands are planned for <a href="../07-Software%20Proposal/#software-version-20">Software Version 2.0</a>.</li>
+<li><strong>Lost boards are detected all the time, not only at start-up.</strong> The proposal checked communication once, during the Master's Initialize step. A cable could still come loose after start-up, and the robot would keep acting on old data. We added timeouts that run continuously: the LiDAR board reports OBSTACLE if its sensor goes quiet for 300 ms, the Master treats 1 second without a LiDAR message as "LiDAR board lost" and stops, and the Motor Driver stops if the drive signal goes still for 150 ms.</li>
+<li><strong>Time-critical work moved into a timer interrupt, and diagnostics were added.</strong> In the proposal, Read, Think and Output all ran in the Master's main loop. But the Master's menu code waits while buttons are held and during the LED test, which could delay the drive signal or the timeout checks. We moved the LiDAR receiver, the 1 ms clock, the timeouts and the drive signal into interrupts, so they keep running no matter what the menus are doing. The first time we connected the boards, the Master saw no data, and we found the cause by adding a diagnostic line to the LCD. It shows the level of each receive pin and a count of raw bytes, and it showed the LiDAR data was on different pins than expected. The Master now checks both pins automatically.</li>
+</ol>
 <h2 id="why-we-structured-it-this-way">Why We Structured It This Way</h2>
 <ul>
 <li><strong>One board per team member.</strong> Each person owns a complete subsystem, from its sensor or actuator to its microcontroller. That gives everyone an equal share of hardware and firmware work, and each board can be built and tested on its own before integration.</li>
-<li><strong>A single Master makes the decisions.</strong> Only the Master combines sensor data and decides when to drive or spray. This keeps the control logic in one place and makes the system easier to debug. It also matches our <a href="../07-Software%20Proposal/">software proposal</a>, where every board runs the same Read → Think → Output loop.</li>
+<li><strong>A single Master makes the decisions.</strong> Only the Master combines sensor data and decides when to drive or spray. This keeps the control logic in one place and makes the system easier to debug. It also matches our <a href="../07-Software%20Proposal/">software design</a>, where every board runs the same Read → Think → Output loop.</li>
 <li><strong>The same microcontroller everywhere.</strong> Using the PIC18F57Q43 Curiosity Nano on every board means one toolchain and shared code, and boards can be swapped if one fails.</li>
 <li><strong>Separate UART links on standard connectors.</strong> Giving each subsystem its own UART channel avoids bus conflicts between boards. Using the same 8-pin ribbon connector for every board keeps the wiring consistent and lets subsystems be unplugged and replaced easily.</li>
 </ul>
@@ -891,13 +1198,13 @@
         
         
           
-          <a href="../07-Software%20Proposal/" class="md-footer__link md-footer__link--next" aria-label="Next: Software Proposal">
+          <a href="../07-Software%20Proposal/" class="md-footer__link md-footer__link--next" aria-label="Next: Software Design">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Software Proposal
+                Software Design
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -936,7 +1243,7 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "toc.follow", "navigation.top", "navigation.path", "navigation.indexes", "navigation.prune", "content.action.edit", "navigation.footer"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
