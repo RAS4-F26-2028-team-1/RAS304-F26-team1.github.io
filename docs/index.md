@@ -5,7 +5,7 @@ title: Home
 <center>
 <font size="8">Project OpenField</font><br>
 <font size="5">Team 101<br>
-<b>Submission: 10, 29, 2026</b><br>
+<b>Final Report: December 2026</b><br>
 Fall 26</font><br>
 <font size="4">Arizona State University<br>
 <b>RAS 304</b><br>
@@ -23,7 +23,9 @@ Project OpenField is an open-source, affordable autonomous robot that marks cons
 3. [Product Requirements](product-requirements.md): use cases, design aspects, and measurable requirements
 4. [Design Ideation](05-design-ideation.md): brainstorming, how we chose our concept, and our concept model
 5. [Team Block Diagram](06-team-block-diagram.md): how the five boards connect and why
-6. [Software Proposal](07-Software%20Proposal.md): how each board's software works and why
+6. [Software Design](07-Software%20Proposal.md): how each board's software works, the final integrated design, and Software Version 2.0
+7. [Reflection](reflection.md): lessons learned and recommendations for future students
+8. [Appendix](appendix.md): team-written code for the integrated system
 
 ## Team Member Datasheets
 

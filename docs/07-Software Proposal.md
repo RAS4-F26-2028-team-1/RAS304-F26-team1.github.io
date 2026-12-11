@@ -1,12 +1,12 @@
 ---
-title: Software Proposal
+title: Software Design
 ---
 
-# Software Proposal
+# Software Design
 
 ## Overview
 
-Each microcontroller has its own activity diagram, made by the team member who owns it. The Master reads the LiDAR and cliff sensors, decides what to do, and commands the motor driver and spray system.
+This page started as our software proposal and has been updated for the final design. Each microcontroller has its own activity diagram, made by the team member who owns it. The Master reads the LiDAR and cliff sensors, decides what to do, and commands the motor driver and spray system.
 
 | Subsystem | Owner | Role |
 | --- | --- | --- |
@@ -51,6 +51,40 @@ The motor driver reads the commanded position, compares the current position (x)
 ### Spray
 
 After start-up and initialization, the spray board waits for a signal from the Master. When the signal is true, it turns the sprayer on and keeps checking whether the signal is still active. When the signal goes false, it turns the sprayer off and returns to waiting for the next signal.
+
+## Final Design: How the Integrated Software Works
+
+During integration, the Master, LiDAR and Motor Driver software was written to work together, and the link between the Master and the LiDAR board was tested on the real boards in both directions. The structure in Figure 1 stayed the same (each board initializes, then loops through Read → Think → Output), but the messages between the boards became more detailed and safer. The message formats are described on the [Team Block Diagram](06-team-block-diagram.md#message-structure) page.
+
+### Master (as built)
+
+- **Read:** UART2 receives the LiDAR board's message on RD1/RD2 at 9600 baud. An interrupt parses each line into the obstacle flag, the closest distance and the detection range, and records when it arrived.
+- **Think:** The LiDAR is treated as one of three states: CLEAR, OBSTACLE, or LOST (no message for 1 second, PR-14). The motors may only run while the operator has started printing **and** the LiDAR state is CLEAR.
+- **Output:** While driving is allowed, RD3 toggles every 5 ms (100 Hz) as the drive signal to the Motor Driver. The LCD shows the LiDAR state, closest distance, detection range, message count and message age. LED1 flashes for every LiDAR message, LED2 is on while the robot must stop, and LED3 is on while the motors are driving.
+- **Operator controls:** UP and DOWN on the System Status screen send `+` and `-` to change the LiDAR detection range, and SELECT runs an LED test on the Master's LEDs and then on the LiDAR board's LEDs (`T`). On the Start Printing screen, UP runs a 5-second full-speed motor test that ignores the LiDAR.
+
+### LiDAR (as built)
+
+- **Read:** UART1 receives the 360° ToF LiDAR at 230400 baud, and every 47-byte packet is checked with a CRC-8.
+- **Think:** At the end of each scan (about 10 per second), the board counts the points inside a ±30° cone in front of the robot that are closer than the detection range (500 mm by default). Three or more points mean OBSTACLE. It only returns to CLEAR after several clear scans, so the output does not flicker.
+- **Output:** Sends `F,DDDD,RRRR` to the Master every 100 ms and immediately when the flag changes. If the LiDAR stops sending data for 300 ms, the board reports OBSTACLE, so the robot never drives blind.
+
+### Motor Driver (as built)
+
+- **Read:** The board watches the Master's drive signal on RC7.
+- **Think:** The motors may run only while the signal keeps toggling. If the line stays still for 150 ms (Master stopped it, cable unplugged, or Master reset), the answer is STOP.
+- **Output:** Both motors forward, or all motor outputs off. Forward and reverse of one motor are never on together, with a 10 ms dead time between changes.
+
+## Software Version 2.0
+
+Integration showed what we would change in a second version of the software.
+
+1. **One message format for every board.** The LiDAR link uses short ASCII lines, and the Motor Driver uses a toggling pin. In Version 2.0, every board would use the same framed message: a start character, a board ID, a message type, the data and a checksum. The Master could then parse every board with one routine, detect corrupted messages instead of trusting them, and new boards could be added without inventing a new format. It would also make the logs easier to read during debugging.
+2. **Real motor commands with encoder feedback.** The drive signal only means "drive forward" or "stop". That was the fastest safe way to get the robot moving, but it can't steer or place marks accurately (PR-1). Version 2.0 would send speed and direction for each motor, or a target position, as in our original proposal (Figure 1), and the Motor Driver would close the loop with its encoders and report its position back to the Master. The drive signal's safety rule would be kept: if the commands stop arriving, the motors stop.
+3. **A non-blocking Master loop.** The Master's menu code waits inside loops while a button is held, and the LED test uses fixed delays. To keep this from stopping the robot by accident, the time-critical parts (the drive signal and the LiDAR timeout) were moved into the 1 ms timer interrupt. In Version 2.0, the whole Master would be written as a state machine that never waits, so the LCD, the buttons, the sensors and the motor commands all keep running at the same time, and adding more boards cannot slow down the safety checks.
+4. **A start-up handshake with every board (PR-13).** The Master currently finds the LiDAR board by listening for its messages. In Version 2.0, the Master would ask each board for its ID and firmware version at power-up, show any board that does not answer on the LCD, and refuse to drive until every board has answered. This matches the "safe start-up" step in our proposal and would make a missing or wrong board obvious right away.
+5. **Use more of the LiDAR data.** The LiDAR board already measures the full 360° scan, but it only sends one flag and one distance. Version 2.0 would also send the direction of the closest obstacle, so the Master could slow down as obstacles get closer and steer around them instead of only stopping.
+6. **Settings from the Master.** The LiDAR range can already be changed from the Master's buttons. In Version 2.0, every board's settings (for example, the LiDAR cone angle and the motor speed) would be readable and changeable from the Master's LCD and saved in each board's EEPROM, so the robot could be tuned in the field without a laptop.
 
 ## Why We Structured the Software This Way
 

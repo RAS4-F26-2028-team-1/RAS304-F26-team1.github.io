@@ -10,7 +10,9 @@ nav:
   - Product Requirements: product-requirements.md
   - Design Ideation: 05-design-ideation.md
   - Team Block Diagram: 06-team-block-diagram.md
-  - Software Proposal: "07-Software Proposal.md"
+  - Software Design: "07-Software Proposal.md"
+  - Reflection: reflection.md
+  - Appendix: appendix.md
 theme:
   name: material
   custom_dir: custom_theme/
@@ -37,6 +39,7 @@ theme:
 #    - navigation.instant # doesn't work that well
 
 markdown_extensions:
+  - admonition
   - attr_list #add attributes using curly brackets to images, see https://squidfunk.github.io/mkdocs-material/reference/images/
   - md_in_html # see https://squidfunk.github.io/mkdocs-material/reference/images/
   - footnotes
