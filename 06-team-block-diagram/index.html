@@ -1012,8 +1012,8 @@
 <tr>
 <td>Spray</td>
 <td>Thanh H.</td>
-<td>PIC18F57Q43 Curiosity Nano, servo/solenoid spray actuator (GPIO)</td>
-<td>UART over Connector 2</td>
+<td>PIC18F57Q43 Curiosity Nano, 12 V solenoid valve switched by an IRLZ44N logic-level MOSFET (RB3)</td>
+<td>UART over Connector 2 (Spray TX on RC2 → ribbon pin 5, ribbon pin 7 → Spray RX on RC3)</td>
 </tr>
 <tr>
 <td>Motor Driver</td>
@@ -1024,8 +1024,8 @@
 <tr>
 <td>Cliff</td>
 <td>Jaedyn H.</td>
-<td>PIC18F57Q43 Curiosity Nano, two LED and sensor pairs for cliff detection</td>
-<td>UART over Connector 4</td>
+<td>PIC18F57Q43 Curiosity Nano, two Vishay TCRT5000 reflective IR sensors (left and right, read on ADC pins RA0/RA1)</td>
+<td>UART over Connector 4 (Cliff TX on RD1 → ribbon pin 2, ribbon pin 1 → Cliff RX on RD2)</td>
 </tr>
 </tbody>
 </table>
@@ -1123,7 +1123,7 @@
 </tr>
 <tr>
 <td>Detect cliff edges to prevent fall-offs (need #65)</td>
-<td>The Cliff subsystem's two LED and sensor pairs check for drop-offs.</td>
+<td>The Cliff subsystem's two TCRT5000 reflective IR sensors check for loss of ground on the left and right sides.</td>
 </tr>
 <tr>
 <td>Accurate, controlled movement (needs #10, #21)</td>
@@ -1131,7 +1131,7 @@
 </tr>
 <tr>
 <td>Mark the layout on the floor (needs #21, #23)</td>
-<td>The Spray subsystem drives the servo/solenoid applicator.</td>
+<td>The Spray subsystem switches a 12 V solenoid valve with a MOSFET. A pull-down keeps the valve closed at reset.</td>
 </tr>
 <tr>
 <td>Clear status and diagnostic feedback (needs #56, #58)</td>
