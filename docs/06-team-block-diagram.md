@@ -16,9 +16,9 @@ One **Master** board connects to four subsystem boards, one per team member:
 | --- | --- | --- | --- |
 | Master | Owen C. | PIC18F57Q43 Curiosity Nano, LCD (UART), dial input | Hub: four 8-pin ribbon connectors |
 | LiDAR | Landon K. | PIC18F57Q43 Curiosity Nano, ToF LiDAR on a daughter board (UART) | UART over Connector 1 |
-| Spray | Thanh H. | PIC18F57Q43 Curiosity Nano, servo/solenoid spray actuator (GPIO) | UART over Connector 2 |
+| Spray | Thanh H. | PIC18F57Q43 Curiosity Nano, 12 V solenoid valve switched by an IRLZ44N logic-level MOSFET (RB3) | UART over Connector 2 (Spray TX on RC2 → ribbon pin 5, ribbon pin 7 → Spray RX on RC3) |
 | Motor Driver | Mimi N. | PIC18F57Q43 Curiosity Nano, left and right motor drivers, two DC motors | Drive signal (Master RD3 → Motor Driver RC7) over Connector 3 |
-| Cliff | Jaedyn H. | PIC18F57Q43 Curiosity Nano, two LED and sensor pairs for cliff detection | UART over Connector 4 |
+| Cliff | Jaedyn H. | PIC18F57Q43 Curiosity Nano, two Vishay TCRT5000 reflective IR sensors (left and right, read on ADC pins RA0/RA1) | UART over Connector 4 (Cliff TX on RD1 → ribbon pin 2, ribbon pin 1 → Cliff RX on RD2) |
 
 Every board connects to the Master through its own **8-contact ribbon cable**. The boards were planned to use a **UART** link (TX/RX) each. In the final design, the Motor Driver instead receives a simple drive signal from the Master (see [Message Structure](#message-structure) below). Subsystem boards never talk to each other directly. All communication goes through the Master.
 
@@ -83,8 +83,8 @@ These are the biggest changes since our [software proposal](07-Software%20Propos
 | Product need (from [User Needs](04-%20User%20Needs%20and%20Benchmarking.md)) | Where it is handled in the block diagram |
 | --- | --- |
 | Detect and avoid obstacles (needs #1, #60) | The ToF LiDAR subsystem reports obstacle data to the Master. |
-| Detect cliff edges to prevent fall-offs (need #65) | The Cliff subsystem's two LED and sensor pairs check for drop-offs. |
+| Detect cliff edges to prevent fall-offs (need #65) | The Cliff subsystem's two TCRT5000 reflective IR sensors check for loss of ground on the left and right sides. |
 | Accurate, controlled movement (needs #10, #21) | The Motor Driver controls the left and right motors independently for steering. |
-| Mark the layout on the floor (needs #21, #23) | The Spray subsystem drives the servo/solenoid applicator. |
+| Mark the layout on the floor (needs #21, #23) | The Spray subsystem switches a 12 V solenoid valve with a MOSFET. A pull-down keeps the valve closed at reset. |
 | Clear status and diagnostic feedback (needs #56, #58) | The Master's LCD shows status, and the dial gives the operator a simple input. |
 | Easy to service and upgrade (needs #50, #70) | Modular boards on standard ribbon connectors can be unplugged and replaced. |
