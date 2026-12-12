@@ -75,18 +75,18 @@ During integration, the Master, LiDAR and Motor Driver software was written to w
 - **Think:** The motors may run only while the signal keeps toggling. If the line stays still for 150 ms (Master stopped it, cable unplugged, or Master reset), the answer is STOP.
 - **Output:** Both motors forward, or all motor outputs off. Forward and reverse of one motor are never on together, with a 10 ms dead time between changes.
 
-### Cliff (final hardware interface)
+### Cliff (as built)
 
-- **Read:** Two Vishay TCRT5000 reflective IR sensors, on the left and right sides of the robot, are read on ADC pins RA0 and RA1. Their IR LEDs are switched on RA3 and RA4.
+- **Read:** Two Vishay TCRT5000 reflective IR sensors, on the left and right sides of the robot, are read on ADC pins RA0 and RA1. Their IR LEDs are powered directly from the board's supply.
 - **Think:** Each reading is compared with a calibrated threshold to detect loss of ground (a drop-off).
-- **Output:** A cliff warning goes to the Master over UART on Connector 4 (TX on RD1, RX on RD2), and yellow and red LEDs show which side detected the drop-off.
+- **Output:** A single digital signal on RD2 goes to the Master, which reads it on RF0: high means a cliff, low means the sensor sees floor. The Master's input has a pull-up, so an unplugged or unpowered Cliff board also reads as a cliff and the robot stops. Yellow and red LEDs show which side detected the drop-off. In our final test the signal followed the right sensor only, because the left sensor's reading was not responding yet.
 
-### Spray (final hardware interface)
+### Spray (as built)
 
-- **Read:** Spray commands arrive from the Master over UART on Connector 2 (RX on RC3, TX on RC2).
+- **Read:** Spray commands arrive from the Master over UART at 9600 baud on Connector 2 (RX on RC3, TX on RC2). The Master sends single characters: `1` turns the spray on, `0` turns it off, and `?` asks for the status. While spraying, the Master repeats `1` every 200 ms, and the Spray board turns itself off if the `1`s stop arriving, so a pulled cable or a reset Master cannot leave it spraying (PR-12).
 - **Output:** RB3 drives the gate of an IRLZ44N logic-level MOSFET that switches the 12 V solenoid valve, with a 1N5819 flyback diode across the solenoid. A 100 kΩ gate pull-down keeps the valve closed at reset, and a red "SPRAY ON" LED lights while the solenoid is on.
 
-The Master firmware used in our integration testing reads the LiDAR board and drives the Motor Driver. Reading the Cliff board and commanding the Spray board over their UART links are the next steps for the Master software (see Version 2.0, item 4).
+In our final integration test, the Master firmware reads the LiDAR board, sends the drive signal to the Motor Driver, sends spray commands to the Spray board, and reads the Cliff board's signal. It only drives and sprays while the LiDAR reports a clear path and the Cliff board sees floor. The Master's Start Printing screen has a 5-second motor test (UP) and spray test (DOWN), and its System Status screen shows the live cliff signal. A photo of the bench test is on the [Resources](resources.md) page.
 
 ## Software Version 2.0
 
@@ -95,7 +95,7 @@ Integration showed what we would change in a second version of the software.
 1. **One message format for every board.** The LiDAR link uses short ASCII lines, and the Motor Driver uses a toggling pin. In Version 2.0, every board would use the same framed message: a start character, a board ID, a message type, the data and a checksum. The Master could then parse every board with one routine, detect corrupted messages instead of trusting them, and new boards could be added without inventing a new format. It would also make the logs easier to read during debugging.
 2. **Real motor commands with encoder feedback.** The drive signal only means "drive forward" or "stop". That was the fastest safe way to get the robot moving, but it can't steer or place marks accurately (PR-1). Version 2.0 would send speed and direction for each motor, or a target position, as in our original proposal (Figure 1), and the Motor Driver would close the loop with its encoders and report its position back to the Master. The drive signal's safety rule would be kept: if the commands stop arriving, the motors stop.
 3. **A non-blocking Master loop.** The Master's menu code waits inside loops while a button is held, and the LED test uses fixed delays. To keep this from stopping the robot by accident, the time-critical parts (the drive signal and the LiDAR timeout) were moved into the 1 ms timer interrupt. In Version 2.0, the whole Master would be written as a state machine that never waits, so the LCD, the buttons, the sensors and the motor commands all keep running at the same time, and adding more boards cannot slow down the safety checks.
-4. **A start-up handshake with every board, including Cliff and Spray (PR-13).** The Master currently finds the LiDAR board by listening for its messages, and its integration code does not yet talk to the Cliff and Spray boards. In Version 2.0, the Master would ask each board for its ID and firmware version at power-up, show any board that does not answer on the LCD, and refuse to drive until every board has answered. This matches the "safe start-up" step in our proposal and would make a missing or wrong board obvious right away.
+4. **A start-up handshake with every board, including Cliff and Spray (PR-13).** The Master currently has no start-up check: it learns that the LiDAR board is present only when its messages arrive, and it cannot tell an unplugged Cliff board from a real cliff. In Version 2.0, the Master would ask each board for its ID and firmware version at power-up, show any board that does not answer on the LCD, and refuse to drive until every board has answered. This matches the "safe start-up" step in our proposal and would make a missing or wrong board obvious right away.
 5. **Use more of the LiDAR data.** The LiDAR board already measures the full 360° scan, but it only sends one flag and one distance. Version 2.0 would also send the direction of the closest obstacle, so the Master could slow down as obstacles get closer and steer around them instead of only stopping.
 6. **Settings from the Master.** The LiDAR range can already be changed from the Master's buttons. In Version 2.0, every board's settings (for example, the LiDAR cone angle and the motor speed) would be readable and changeable from the Master's LCD and saved in each board's EEPROM, so the robot could be tuned in the field without a laptop.
 
